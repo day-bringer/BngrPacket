@@ -4,6 +4,40 @@
         <TargetFramework>net10.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
+
+        <!-- Package Information -->
+        <PackageId>BngrPacket</PackageId>
+        <Version>1.0.0</Version>
+        <Authors>Roan Angerer</Authors>
+        <Title>BngrPacket</Title>
+        <Description>
+            A lightweight, extensible C# library for structured packet
+            serialization, deserialization, validation, and dispatching.
+        </Description>
+        <Copyright>Copyright © 2026 Roan Angerer</Copyright>
+        <PackageTags>networking;packets;serialization;deserialization;dispatching</PackageTags>
+
+        <!-- Repository Information -->
+        <RepositoryUrl>https://github.com/day-bringer/BngrPacket</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+        <PackageProjectUrl>https://github.com/day-bringer/BngrPacket</PackageProjectUrl>
+
+        <!-- Licensing -->
+        <PackageLicenseFile>LICENSE</PackageLicenseFile>
+        <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+
+        <!-- Documentation -->
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+
+        <!-- Build Configuration -->
+        <IsPackable>true</IsPackable>
+        <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="../LICENSE" Pack="true" PackagePath="" />
+        <None Include="../README.md" Pack="true" PackagePath="" />
+    </ItemGroup>
 
 </Project>

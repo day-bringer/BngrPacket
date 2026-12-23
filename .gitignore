@@ -3,3 +3,6 @@ obj/
 /packages/
 riderModule.iml
 /_ReSharper.Caches/
+# JetBrains Rider user-specific settings
+*.DotSettings.user
+.idea/
