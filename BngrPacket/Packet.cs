@@ -1,10 +1,7 @@
-﻿using System.Text.Json.Serialization;
+﻿namespace BngrPacket;
 
-namespace BngrPacket;
-
-public abstract class Packet
+public interface Packet
 {
-    public abstract PacketId PacketId { get; }
-    public abstract byte[] ToBytes();
+    public PacketId Id { get; }
     
 }

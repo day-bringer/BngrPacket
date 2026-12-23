@@ -18,4 +18,12 @@
         <Using Include="Xunit"/>
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\BngrPacket\BngrPacket.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="PacketSerializers\" />
+    </ItemGroup>
+
 </Project>
