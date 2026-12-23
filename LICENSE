@@ -1,0 +1,72 @@
+# BngrPacket Source-Available License (BSAL)
+Version 1.0
+
+Copyright © 2026 Roan Angerer
+
+All rights reserved except as expressly granted under this License.
+
+## 1. Grant of License
+
+Subject to the terms and conditions of this License, the copyright owner grants any person or organization obtaining a copy of BngrPacket and its associated documentation (the "Software") a worldwide, non-exclusive, royalty-free license to:
+
+- Use the Software for personal, educational, research, and commercial purposes.
+- Inspect and study the Software's source code.
+- Compile the unmodified Software.
+- Integrate the unmodified Software into open-source or closed-source applications.
+- Distribute the unmodified Software as a component of another application.
+- Sell and otherwise commercially distribute applications incorporating the unmodified Software without paying royalties to the copyright owner.
+
+## 2. Restrictions
+
+Without prior written permission from the copyright owner, licensees may not:
+
+- Modify, alter, adapt, or create derivative works of the Software.
+- Distribute modified versions of the Software.
+- Sell or sublicense the Software as a standalone product.
+- Repackage or redistribute the Software under a different license.
+- Remove, obscure, or alter copyright, attribution, or licensing notices.
+- Represent themselves as the original author or owner of the Software.
+
+## 3. Intellectual Property Rights
+
+All intellectual property rights in the original Software, including applicable copyrights and patent rights, remain with their respective lawful owners.
+
+Licensees shall not claim ownership of the original Software or seek copyright registration for material belonging to the copyright owner.
+
+Without prior written permission from the copyright owner, licensees shall not seek, obtain, or assert patent rights based on technology disclosed by the Software, to the extent such restrictions are permitted by applicable law.
+
+No ownership rights are transferred under this License.
+
+## 4. Independent Software
+
+Licensees retain ownership of independently developed applications that incorporate or interact with the Software.
+
+Nothing in this License requires licensees to disclose the source code of their independent applications or distribute those applications under this License.
+
+## 5. Attribution
+
+Any permitted distribution of the Software must include the original copyright notice and a copy of this License.
+
+## 6. Modifications and Contributions
+
+Permission to modify the Software must be obtained in writing from the copyright owner.
+
+Ownership and licensing of authorized modifications or contributions shall be governed by a separate written agreement.
+
+## 7. Termination
+
+The rights granted under this License automatically terminate if the licensee violates its terms.
+
+Upon termination, the licensee must cease all use and distribution of the Software except as otherwise permitted by applicable law.
+
+## 8. Disclaimer of Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+
+## 9. Limitation of Liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE COPYRIGHT OWNER AND CONTRIBUTORS SHALL NOT BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+## 10. Reservation of Rights
+
+All rights not expressly granted under this License are reserved by their respective lawful owners.
