@@ -1,4 +1,4 @@
-﻿namespace BngrPacket.Management;
+﻿namespace BngrPacket.Management.Listen;
 
 /// <summary>
 /// Defines a contract for listening to and processing incoming packets

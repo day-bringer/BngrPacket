@@ -3,7 +3,7 @@ using BngrPacket.Serialization;
 
 namespace BngrPacket.Test.Packet;
 
-public class TestPacket : BngrPacket, IDeserializable<TestPacket>
+internal class TestPacket : BngrPacket, IDeserializable<TestPacket>
 {
     
     public override PacketId Id => 1;

@@ -1,4 +1,4 @@
-﻿namespace BngrPacket.Management;
+﻿namespace BngrPacket.Management.Listen;
 
 /// <summary>
 /// Provides a base implementation of <see cref="IPacketListener"/>

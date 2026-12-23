@@ -4,7 +4,7 @@ using JsonSerializer = System.Text.Json.JsonSerializer;
 
 namespace BngrPacket.Test.Packet;
 
-public class TestPacketStatic : BngrPacket, IStaticDeserializable
+internal class TestPacketStatic : BngrPacket, IStaticDeserializable
 {
     public static PacketId PacketId => 1;
     [JsonIgnore]
