@@ -1,9 +1,95 @@
-publish:
-  needs: build-test
-  if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-  runs-on: ubuntu-latest
-  environment: nuget
+name: BngrPacket CI/CD
 
-  permissions:
-    contents: read
-    id-token: write
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_VERSION: '10.0.x'
+  BUILD_CONFIGURATION: Release
+  PROJECT_PATH: BngrPacket/BngrPacket.csproj
+  SOLUTION_PATH: BngrPacket.sln
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore dependencies
+        run: dotnet restore "$SOLUTION_PATH"
+
+      - name: Build solution
+        run: |
+          dotnet build "$SOLUTION_PATH" \
+            -c "$BUILD_CONFIGURATION" \
+            --no-restore
+
+      - name: Run unit tests
+        run: |
+          dotnet test "$SOLUTION_PATH" \
+            -c "$BUILD_CONFIGURATION" \
+            --no-build \
+            --no-restore
+
+  publish:
+    needs: build-test
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    environment: nuget
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Extract release version
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Create NuGet package
+        run: |
+          dotnet pack "$PROJECT_PATH" \
+            -c "$BUILD_CONFIGURATION" \
+            -p:Version="$VERSION" \
+            -o ./packages
+
+      - name: Authenticate with NuGet
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: daybringer
+
+      - name: Publish to NuGet.org
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: |
+          dotnet nuget push "./packages/*.nupkg" \
+            --api-key "$NUGET_API_KEY" \
+            --source "https://api.nuget.org/v3/index.json"
